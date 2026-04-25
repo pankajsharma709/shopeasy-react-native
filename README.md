@@ -1,50 +1,49 @@
-# Welcome to your Expo app 👋
+# ShopEasy
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native (Expo) shopping app with login, products, and cart.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Setup
 
 ```bash
-npm run reset-project
+npm install
+npx expo start -c
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Run on:
+- `w` Web
+- `a` Android
+- `i` iOS (macOS)
 
-## Learn more
 
-To learn more about developing your project with Expo, look at the following resources:
+## Demo Login
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Username: `emilys`
+- Password: `emilyspass`
 
-## Join the community
+## Tech Stack
 
-Join our community of developers creating universal apps.
+- React Native + Expo
+- React Navigation (bottom tabs)
+- Axios (service layer)
+- Context + `useReducer` (Auth + Cart)
+- AsyncStorage (token + cart persistence)
+- `react-native-toast-message`
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## State Management
+
+- `AuthContext` handles session state:
+  - `RESTORE_SESSION`, `LOGIN_SUCCESS`, `LOGOUT`
+- `CartContext` handles cart state:
+  - `ADD`, `REMOVE`, `INCREASE_QTY`, `DECREASE_QTY`, `SET`, `CLEAR`
+  - selectors: `getCartTotal`, `getCartItemsCount`
+
+## App Flow
+
+1. Restore token from storage
+2. If token exists -> show tabs (`Products`, `Cart`)
+3. If no token -> show login
+4. On logout -> clear token + clear cart
+
+## Architecture
+
+Uses a **unidirectional state flow with Context + Reducer** and a **service-layer API pattern**.
